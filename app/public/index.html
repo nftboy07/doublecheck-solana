@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DoubleCheck — Solana Token Safety in Plain English</title>
+    <meta
+      name="description"
+      content="Compare CoinGecko market and security data with live Solana mint state before you swap."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="DoubleCheck home">
+        <span class="brand-mark">✓✓</span>
+        <span>DoubleCheck</span>
+      </a>
+      <span class="header-note">CoinGecko data × live Solana state</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Long Tail · Consumer Apps</p>
+        <h1>Before you buy, check it twice.</h1>
+        <p class="lede">
+          Paste a Solana token address. DoubleCheck compares CoinGecko's market and security view with the
+          token's live mint account, then explains the result without jargon.
+        </p>
+      </section>
+
+      <section class="panel checker" aria-labelledby="checker-title">
+        <h2 id="checker-title">Run a token check</h2>
+        <form id="check-form">
+          <label for="mint">Solana token mint address</label>
+          <input
+            id="mint"
+            name="mint"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Paste a mint address"
+            required
+          />
+
+          <div class="samples" aria-label="Try a sample token">
+            <span>Try:</span>
+            <button type="button" class="chip" data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+            <button type="button" class="chip" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+          </div>
+
+          <label for="wallet">Your wallet public key <span class="optional">(optional)</span></label>
+          <div class="wallet-row">
+            <input
+              id="wallet"
+              name="wallet"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Only a public key — never a seed phrase"
+            />
+            <button id="connect-wallet" class="secondary" type="button">Connect Phantom</button>
+          </div>
+          <p class="safety-note">Read-only by design. DoubleCheck never asks you to sign or reveal a private key.</p>
+
+          <button id="submit" class="primary" type="submit">Run DoubleCheck</button>
+        </form>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section id="result" class="result hidden" aria-labelledby="result-title">
+        <div class="score-card">
+          <div>
+            <p class="eyebrow">DoubleCheck result</p>
+            <h2 id="result-title">—</h2>
+            <p id="verdict-summary">—</p>
+            <p id="source-line" class="source-line">—</p>
+          </div>
+          <div class="score-ring" aria-label="Risk signal score">
+            <span id="score">—</span>
+            <small>/ 100</small>
+          </div>
+        </div>
+
+        <div class="grid">
+          <article class="panel">
+            <h3>Market snapshot</h3>
+            <dl id="market-facts" class="facts"></dl>
+          </article>
+
+          <article class="panel">
+            <h3>Two-source authority check</h3>
+            <dl id="authority-facts" class="facts"></dl>
+          </article>
+
+          <article class="panel">
+            <h3>Your wallet</h3>
+            <div id="wallet-result">No wallet supplied.</div>
+          </article>
+
+          <article class="panel">
+            <h3>Leading pool</h3>
+            <dl id="pool-facts" class="facts"></dl>
+          </article>
+        </div>
+
+        <article class="panel">
+          <h3>Why this score?</h3>
+          <ul id="checks" class="checks"></ul>
+          <div class="actions">
+            <button id="copy-report" class="secondary" type="button">Copy report</button>
+            <button id="print-report" class="secondary" type="button">Print / save PDF</button>
+          </div>
+          <p class="disclaimer">
+            Risk signals are not a guarantee. Market and holder data can change quickly; verify large trades
+            independently.
+          </p>
+        </article>
+      </section>
+
+      <section class="explainer">
+        <h2>Why two checks?</h2>
+        <div class="explainer-grid">
+          <article>
+            <h3>1. CoinGecko sees the market</h3>
+            <p>Price, liquidity, pool activity, GT Score and holder concentration show how the token trades.</p>
+          </article>
+          <article>
+            <h3>2. Solana shows the live rules</h3>
+            <p>The mint account shows whether new supply can still be created or holder accounts can be frozen.</p>
+          </article>
+          <article>
+            <h3>3. Disagreement is a warning</h3>
+            <p>If the two views conflict, DoubleCheck does not hide it behind a green tick. It caps the score and says why.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Market &amp; onchain data powered by CoinGecko API.</span>
+      <span>Built for the CoinGecko Long Tail Hackathon on Solana.</span>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
