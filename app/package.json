@@ -1,0 +1,1 @@
+{"description":"Plain-English Solana token safety checks powered by CoinGecko and direct Solana RPC reads.","engines":{"node":">=20"},"name":"doublecheck-solana","private":true,"scripts":{"dev":"APP_MODE=demo node server.mjs","start":"node server.mjs","test":"node --test"},"type":"module","version":"0.1.0"}
